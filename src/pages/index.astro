@@ -1,16 +1,33 @@
 ---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Proof from "../components/Proof.astro";
+import Courses from "../components/Courses.astro";
+import Audience from "../components/Audience.astro";
+import Week from "../components/Week.astro";
+import Faculty from "../components/Faculty.astro";
+import Testimonial from "../components/Testimonial.astro";
+import CurrentAffairs from "../components/CurrentAffairs.astro";
+import Campus from "../components/Campus.astro";
+import Enquiry from "../components/Enquiry.astro";
+import Footer from "../components/Footer.astro";
+import WhatsApp from "../components/WhatsApp.astro";
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Pragya IAS Academy | UPSC coaching in Bengaluru" description="Classroom and online UPSC CSE coaching with batches of 30, daily answer evaluation and mentors who served in the civil services.">
+  <Header />
+  <main>
+    <Hero />
+    <Proof />
+    <Courses />
+    <Audience />
+    <Week />
+    <Faculty />
+    <Testimonial />
+    <CurrentAffairs />
+    <Campus />
+    <Enquiry />
+  </main>
+  <Footer />
+  <WhatsApp />
+</Base>

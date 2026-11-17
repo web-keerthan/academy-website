@@ -1,0 +1,76 @@
+---
+import { courses } from "../data/site";
+---
+<section class="section crs" id="courses">
+  <div class="wrap head">
+    <div>
+      <h2 class="h2">Courses and fees for the 2027 exam</h2>
+      <p class="intro">Every course includes printed material, the test series and a personal mentor. Pay in up to three instalments.</p>
+    </div>
+    <div class="arrows">
+      <button data-dir="-1" aria-label="Previous courses">‹</button>
+      <button data-dir="1" aria-label="Next courses">›</button>
+    </div>
+  </div>
+
+  <ul class="track" tabindex="0" aria-label="Courses">
+    {courses.map((c) => (
+      <li class="card">
+        <div class="band"><span>Admission card, 2027 session</span><b>{c.code}</b></div>
+        <div class="body">
+          <dl>
+            <div class="full"><dt>Course</dt><dd class="name">{c.name}</dd></div>
+            <div class="full"><dt>For</dt><dd>{c.who}</dd></div>
+            <div><dt>Duration</dt><dd>{c.length}</dd></div>
+            <div><dt>Batch starts</dt><dd>{c.starts}</dd></div>
+            <div><dt>Format</dt><dd>{c.mode}</dd></div>
+            <div><dt>Seats</dt><dd>{c.seats}</dd></div>
+          </dl>
+          <img src={c.img} alt="" width="120" height="150" loading="lazy" />
+        </div>
+        <div class="stub">
+          <p><small>Fee</small>{c.fee}</p>
+          <a href="#enquire">Apply</a>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="wrap foot"><a class="link" href="#">Download the 2027 brochure (PDF, 4 MB)</a></p>
+</section>
+
+<style>
+  .crs { overflow: hidden; }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { width: 52px; height: 52px; border: 2px solid var(--ink); background: none; font-size: 26px; cursor: pointer; transition: background .2s, color .2s; }
+  .arrows button:hover { background: var(--ink); color: var(--white); }
+  .track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) 24px; }
+  .track::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 min(400px, 86vw); scroll-snap-align: start; background: var(--white); border: 2px solid var(--ink); display: flex; flex-direction: column; transition: transform .3s; }
+  .card:hover { transform: translateY(-6px) rotate(-.6deg); }
+  .band { display: flex; justify-content: space-between; align-items: center; background: var(--green); color: #cfe0d6; padding: 10px 16px; font-size: 13px; }
+  .band b { color: var(--marigold); font-size: 14px; letter-spacing: .06em; }
+  .body { display: grid; grid-template-columns: 1fr 96px; gap: 16px; padding: 18px 16px; flex: 1; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .full { grid-column: 1 / -1; }
+  dt { font-size: 12px; color: var(--muted); }
+  dd { font-size: 15px; font-weight: 600; line-height: 1.35; border-bottom: 1px dotted #aab4ae; padding-bottom: 4px; }
+  dd.name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .body img { width: 96px; height: 120px; border: 1px solid var(--ink); filter: grayscale(1); }
+  .stub { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 16px; border-top: 2px dashed var(--ink); }
+  .stub::before, .stub::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; background: var(--paper); border: 2px solid var(--ink); border-radius: 50%; }
+  .stub::before { left: -12px; clip-path: inset(0 0 0 50%); }
+  .stub::after { right: -12px; clip-path: inset(0 50% 0 0); }
+  .stub p { font-size: 24px; font-weight: 800; color: var(--green); line-height: 1.1; }
+  .stub small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .stub a { background: var(--marigold); padding: 10px 22px; font-weight: 700; text-decoration: none; }
+  .stub a:hover { background: var(--ink); color: var(--white); }
+  .foot { margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>(".crs .track")!;
+  document.querySelectorAll<HTMLButtonElement>(".crs .arrows button").forEach((b) =>
+    b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.dir! * 424, behavior: "smooth" }))
+  );
+</script>

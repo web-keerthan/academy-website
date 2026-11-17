@@ -1,0 +1,45 @@
+---
+import { faqs, site } from "../data/site";
+---
+<section class="section enq" id="enquire">
+  <div class="wrap grid">
+    <div>
+      <h2 class="h2">Book a free demo class</h2>
+      <p class="intro">Sit in on a regular lecture of the current batch. We will call you within one working day to fix a time.</p>
+      <form>
+        <label>Full name<input name="name" required autocomplete="name" /></label>
+        <label>Mobile number<input name="phone" type="tel" required autocomplete="tel" /></label>
+        <label>Course you are interested in
+          <select name="course"><option>Foundation programme</option><option>Weekend foundation</option><option>Test series</option><option>Optional subject</option><option>Not sure yet</option></select>
+        </label>
+        <label>Preferred medium
+          <select name="medium"><option>English</option><option>Hindi</option></select>
+        </label>
+        <button class="btn btn-main" type="submit">Book my demo class</button>
+        <p class="alt">Prefer to talk now? Call <a href={`tel:${site.tel}`}>{site.phone}</a></p>
+      </form>
+    </div>
+    <div>
+      <h3>Questions students ask before joining</h3>
+      {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 112px); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input, select { font: 16px var(--sans); padding: 14px; border: 1.5px solid #b9c2bc; border-radius: 2px; background: var(--white); color: var(--ink); }
+  input:focus, select:focus { outline: none; border-color: var(--green); box-shadow: inset 0 -3px 0 var(--marigold); }
+  button { grid-column: 1 / -1; justify-self: start; }
+  .alt { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+  .alt a { font-weight: 700; color: var(--ink); }
+  h3 { font-size: 23px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 18px 32px 18px 0; font-weight: 600; list-style: none; position: relative; }
+  summary::after { content: "+"; position: absolute; right: 4px; font-size: 22px; line-height: 1; color: var(--green); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); padding-bottom: 18px; max-width: 52ch; }
+  @media (max-width: 860px) { .grid, form { grid-template-columns: 1fr; } }
+</style>

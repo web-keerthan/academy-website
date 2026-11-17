@@ -1,0 +1,69 @@
+---
+import { briefs, quiz } from "../data/site";
+const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+---
+<section class="section ca" id="ca">
+  <div class="wrap grid">
+    <div class="quiz">
+      <p class="when">Prelims question for {today}</p>
+      <h2>{quiz.q}</h2>
+      <ol data-answer={quiz.answer}>
+        {quiz.options.map((o, i) => <li><button data-i={i}><span>{"abcd"[i]}</span>{o}</button></li>)}
+      </ol>
+      <p class="why" hidden>{quiz.why}</p>
+      <a class="more" href="#">Try 9 more questions from today</a>
+    </div>
+
+    <div class="briefs">
+      <h2 class="h2">Read today's news the way the examiner will ask it</h2>
+      <ul>
+        {briefs.map((b) => (
+          <li>
+            <a href="#">
+              <img src={b.img} alt="" width="160" height="120" loading="lazy" />
+              <span class="t">{b.title}</span>
+              <span class="m">{b.paper}, {b.mins} min read</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="links"><a class="link" href="#">All of today's briefs</a><a class="link" href="#">October magazine (PDF)</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .quiz { background: var(--green); color: var(--white); padding: clamp(28px, 4vw, 48px); position: sticky; top: 96px; }
+  .when { color: var(--marigold); font-weight: 600; font-size: 15px; }
+  .quiz h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -0.015em; margin: 12px 0 24px; }
+  ol { list-style: none; display: grid; gap: 10px; }
+  ol button { width: 100%; display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px; font: 500 16px var(--sans); color: var(--white); background: var(--green-2); border: 2px solid transparent; cursor: pointer; transition: border-color .15s, background .2s; }
+  ol button:hover:not(:disabled) { border-color: var(--marigold); }
+  ol button span { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border: 1.5px solid currentColor; font-weight: 700; }
+  ol button.right { background: var(--marigold); color: var(--ink); }
+  ol button.wrong { background: #7a2a1f; }
+  ol button:disabled { cursor: default; }
+  .why { margin-top: 18px; color: #d4e2da; line-height: 1.55; }
+  .more { display: inline-block; margin-top: 20px; color: var(--marigold); font-weight: 600; }
+  .briefs ul { margin-top: 36px; border-top: 2px solid var(--ink); }
+  .briefs a:not(.link) { display: grid; grid-template-columns: 120px 1fr; grid-template-rows: auto 1fr; column-gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .briefs img { grid-row: span 2; width: 120px; height: 90px; transition: filter .3s; filter: grayscale(.4); }
+  .briefs a:hover img { filter: none; }
+  .t { font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .briefs a:hover .t { text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 3px; }
+  .m { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .links { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .quiz { position: static; } }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>(".ca ol")!;
+  const ans = +list.dataset.answer!;
+  const btns = list.querySelectorAll("button");
+  btns.forEach((b) => b.addEventListener("click", () => {
+    btns.forEach((x) => { x.disabled = true; if (+x.dataset.i! === ans) x.classList.add("right"); });
+    if (+b.dataset.i! !== ans) b.classList.add("wrong");
+    (document.querySelector(".ca .why") as HTMLElement).hidden = false;
+  }));
+</script>

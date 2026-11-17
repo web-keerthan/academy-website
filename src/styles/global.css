@@ -1,0 +1,36 @@
+:root {
+  --green: #123b2c;   /* file-cover green: primary */
+  --green-2: #1d5440;
+  --marigold: #f2b705; /* highlighter yellow: action */
+  --ink: #16201b;
+  --muted: #5b6862;
+  --line: #dde2dc;
+  --paper: #f7f8f5;
+  --white: #fff;
+  --pad: clamp(16px, 5vw, 80px);
+  --max: 1280px;
+  --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --deva: "Tiro Devanagari Hindi", serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; object-fit: cover; }
+a { color: inherit; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.section { padding: clamp(64px, 9vw, 128px) 0; }
+.h2 { font-size: clamp(32px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 700; max-width: 18ch; }
+.intro { color: var(--muted); max-width: 56ch; margin-top: 16px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px; }
+
+.btn { display: inline-block; padding: 16px 28px; font: 600 16px var(--sans); text-decoration: none; border: 2px solid var(--green); border-radius: 2px; cursor: pointer; transition: background .2s, color .2s; }
+.btn-main { background: var(--marigold); border-color: var(--marigold); color: var(--ink); }
+.btn-main:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.btn-line { background: transparent; color: var(--green); }
+.btn-line:hover { background: var(--green); color: var(--white); }
+.link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,68 @@
+---
+import { site, courses, faculty } from "../data/site";
+const nav = [
+  { label: "Courses", href: "#courses", count: courses.length },
+  { label: "Results", href: "#", count: 128 },
+  { label: "Faculty", href: "#", count: faculty.length },
+  { label: "Timetable", href: "#week" },
+  { label: "Current affairs", href: "#ca" },
+];
+---
+<p class="notice">
+  <span class="wrap">Scholarship test on Sunday, 7 December. Up to 100% fee waiver. <a href="#enquire">Register free</a></span>
+</p>
+<header class="hdr">
+  <div class="wrap bar">
+    <a href="/" class="logo" aria-label={site.name}>
+      <span class="seal">प्र</span>
+      <span class="word">Pragya<small>IAS Academy, Bengaluru</small></span>
+    </a>
+    <nav class="nav">
+      {nav.map((n) => <a href={n.href}>{n.label}{n.count && <sup>{n.count}</sup>}</a>)}
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button aria-pressed="true">EN</button><button aria-pressed="false" lang="hi">हि</button>
+    </div>
+    <a class="cta" href="#enquire">Book a free demo</a>
+    <details class="menu">
+      <summary aria-label="Open menu"><i></i><i></i></summary>
+      <nav>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href={`tel:${site.tel}`}>Call {site.phone}</a></nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .notice { background: var(--ink); color: #cfd8d3; font-size: 14px; padding: 8px 0; }
+  .notice a { color: var(--marigold); font-weight: 600; margin-left: 6px; }
+  .hdr { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 2px solid var(--ink); }
+  .bar { display: flex; align-items: stretch; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; padding-right: 28px; border-right: 1px solid var(--line); }
+  .seal { width: 40px; height: 40px; display: grid; place-items: center; background: var(--green); color: var(--marigold); font: 22px var(--deva); }
+  .word { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; line-height: 1; }
+  .word small { display: block; font-weight: 500; font-size: 12px; letter-spacing: 0; color: var(--muted); margin-top: 3px; }
+  .nav { display: flex; margin-left: 8px; }
+  .nav a { display: flex; align-items: center; padding: 0 18px; font-size: 15px; font-weight: 500; text-decoration: none; position: relative; }
+  .nav a::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: -2px; height: 4px; background: var(--marigold); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .nav a:hover::after { transform: scaleX(1); }
+  sup { font-size: 11px; font-weight: 700; color: var(--green-2); margin-left: 3px; top: -0.6em; }
+  .lang { margin-left: auto; display: flex; align-items: center; gap: 2px; padding-right: 20px; }
+  .lang button { font: 600 14px var(--sans); background: none; border: 0; padding: 6px 8px; color: var(--muted); cursor: pointer; }
+  .lang [aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+  .lang [lang="hi"] { font-family: var(--deva); font-size: 16px; }
+  .cta { display: flex; align-items: center; padding: 0 26px; background: var(--green); color: var(--white); font-weight: 600; text-decoration: none; margin-right: calc(var(--pad) * -1); transition: background .2s, color .2s; }
+  .cta:hover { background: var(--marigold); color: var(--ink); }
+  .menu { display: none; }
+  .menu summary { list-style: none; cursor: pointer; width: 44px; height: 64px; display: grid; place-content: center; gap: 6px; }
+  .menu summary i { display: block; width: 24px; height: 2px; background: var(--ink); transition: transform .2s; }
+  .menu[open] summary i:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu[open] summary i:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .menu nav { position: absolute; left: 0; right: 0; top: 66px; background: var(--paper); border-bottom: 2px solid var(--ink); display: grid; padding: 0 var(--pad) 16px; }
+  .menu nav a { padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+  @media (max-width: 1100px) { .nav { display: none; } }
+  @media (max-width: 640px) {
+    .cta, .lang { display: none; }
+    .menu { display: block; margin-left: auto; }
+    .logo { border: 0; }
+  }
+  @media (min-width: 1440px) { .cta { margin-right: 0; } }
+</style>

@@ -1,0 +1,63 @@
+---
+import { days, slots, blocks } from "../data/site";
+const legend = [["class", "Classroom"], ["lib", "Library"], ["write", "Answer writing"], ["test", "Test"], ["mentor", "Mentor"]];
+---
+<section class="section wk" id="week">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">The timetable that gets you through Mains</h2>
+        <p class="intro">Most candidates fail Mains on writing, not knowledge. So writing is in the timetable every weekday. Tap a block to see what happens in it.</p>
+      </div>
+      <ul class="legend">{legend.map(([k, l]) => <li><i class={k}></i>{l}</li>)}</ul>
+    </div>
+
+    <div class="tt" style={`--rows:${slots.length}`}>
+      <div class="corner"></div>
+      {days.map((d, i) => <div class="day" style={`grid-column:${i + 2}`}>{d}</div>)}
+      {slots.map((s, i) => <div class="slot" style={`grid-row:${i + 2}`}>{s}</div>)}
+      {blocks.map((b) => (
+        <button class={`blk ${b.kind}`} style={`grid-column:${b.day + 2};grid-row:${b.start + 2}/${b.end + 2}`} data-title={b.title} data-text={b.text}>
+          <span>{b.title}</span>
+        </button>
+      ))}
+    </div>
+    <p class="detail" aria-live="polite"><b>Classroom lecture.</b> GS subject of the week, taught by the subject faculty.</p>
+  </div>
+</section>
+
+<style>
+  .wk { background: var(--white); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 14px; height: 14px; }
+  .tt { display: grid; grid-template-columns: 64px repeat(7, 1fr); grid-template-rows: 40px repeat(var(--rows), 44px); border-top: 2px solid var(--ink); background: repeating-linear-gradient(var(--white) 0 43px, var(--line) 43px 44px); background-position: 0 40px; background-repeat: no-repeat; background-size: 100% calc(100% - 40px); }
+  .day { grid-row: 1; font-weight: 700; padding: 10px 8px; border-bottom: 1px solid var(--ink); }
+  .corner { border-bottom: 1px solid var(--ink); }
+  .slot { grid-column: 1; font-size: 13px; color: var(--muted); padding-top: 4px; }
+  .blk { margin: 3px; border: 0; text-align: left; padding: 8px 10px; font: 600 14px/1.25 var(--sans); cursor: pointer; overflow: hidden; transition: transform .15s, outline-color .15s; outline: 3px solid transparent; outline-offset: -3px; }
+  .blk:hover, .blk.on { outline-color: var(--ink); }
+  .class { background: var(--green); color: var(--white); }
+  .lib { background: #dfe9e3; color: var(--ink); }
+  .write { background: var(--marigold); color: var(--ink); }
+  .test { background: var(--ink); color: var(--marigold); }
+  .mentor { background: #e9d7a6; color: var(--ink); }
+  .detail { margin-top: 24px; font-size: 18px; min-height: 2em; }
+  @media (max-width: 760px) {
+    .tt { overflow-x: auto; grid-template-columns: 48px repeat(7, 96px); }
+    .blk { font-size: 12px; }
+  }
+</style>
+
+<script>
+  const out = document.querySelector<HTMLElement>(".wk .detail")!;
+  const all = document.querySelectorAll<HTMLButtonElement>(".wk .blk");
+  all.forEach((b) => {
+    const show = () => {
+      all.forEach((x) => x.classList.toggle("on", x === b));
+      out.innerHTML = `<b>${b.dataset.title}.</b> ${b.dataset.text}`;
+    };
+    b.addEventListener("click", show);
+    b.addEventListener("mouseenter", show);
+  });
+</script>
