@@ -4,18 +4,18 @@ import { faqs, site } from "../data/site";
 <section class="section enq" id="enquire">
   <div class="wrap grid">
     <div>
-      <h2 class="h2">Book a free demo class</h2>
-      <p class="intro">Sit in on a regular lecture of the current batch. We will call you within one working day to fix a time.</p>
+      <h2 class="h2">Ask about the next batch</h2>
+      <p class="intro">Leave your number and we will call you back with fees and batch dates. Or visit us on Railway Station Road, East Tambaram.</p>
       <form>
         <label>Full name<input name="name" required autocomplete="name" /></label>
         <label>Mobile number<input name="phone" type="tel" required autocomplete="tel" /></label>
         <label>Course you are interested in
-          <select name="course"><option>Foundation programme</option><option>Weekend foundation</option><option>Test series</option><option>Optional subject</option><option>Not sure yet</option></select>
+          <select name="course"><option>TNPSC Group 1</option><option>TNPSC Group 2 / 2A</option><option>UPSC Civil Services</option><option>TNUSRB Police</option><option>Banking</option><option>Railway</option><option>Defence (CDS)</option><option>Not sure yet</option></select>
         </label>
         <label>Preferred medium
-          <select name="medium"><option>English</option><option>Hindi</option></select>
+          <select name="medium"><option>English</option><option>Tamil</option></select>
         </label>
-        <button class="btn btn-main" type="submit">Book my demo class</button>
+        <button class="btn btn-main" type="submit">Request a call back</button>
         <p class="alt">Prefer to talk now? Call <a href={`tel:${site.tel}`}>{site.phone}</a></p>
       </form>
     </div>

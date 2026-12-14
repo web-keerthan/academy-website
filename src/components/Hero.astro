@@ -1,28 +1,28 @@
 ---
-import { toppers } from "../data/site";
+import { exams, site } from "../data/site";
 ---
 <section class="hero">
   <div class="wrap grid">
     <div class="copy">
       <h1 class="title">
-        <span class="ln"><span>128 of our students</span></span>
-        <span class="ln"><span>now serve as IAS,</span></span>
-        <span class="ln"><span>IPS and IFS officers.</span></span>
+        <span class="ln"><span>Coaching for TNPSC,</span></span>
+        <span class="ln"><span>UPSC, police, bank</span></span>
+        <span class="ln"><span>and railway exams.</span></span>
       </h1>
-      <p class="hi" lang="hi">अनुभवी अधिकारियों के मार्गदर्शन में सिविल सेवा की तैयारी</p>
-      <p class="lede">UPSC coaching in Bengaluru and online. Batches of 30, answers evaluated every day, and mentors who have sat on the other side of the interview board.</p>
+      <p class="ta" lang="ta">தாம்பரத்தில் அரசுப் போட்டித் தேர்வுகளுக்கான பயிற்சி மையம்</p>
+      <p class="lede">Classroom coaching on Railway Station Road, East Tambaram. Regular mock tests, updated study material, doubt-clearing sessions and individual attention from faculty. Rated {site.rating} on Google by {site.reviews} students.</p>
       <div class="ctas">
-        <a class="btn btn-main" href="#enquire">Book a free demo class</a>
-        <a class="btn btn-line" href="#courses">See courses and fees</a>
+        <a class="btn btn-main" href={`tel:${site.tel}`}>Call {site.phone}</a>
+        <a class="btn btn-line" href="#courses">See all courses</a>
       </div>
     </div>
 
-    <ul class="wall" aria-label="Recent selections">
-      {toppers.map((t) => (
+    <ul class="wall" aria-label="Exams we coach for">
+      {exams.map((t) => (
         <li class="tile">
-          <img src={t.img} alt={`${t.name}, ${t.service}`} width="300" height="375" loading="eager" />
-          <p class="rank">AIR {t.rank}</p>
-          <p class="who">{t.name}<span>{t.service}, CSE {t.year}</span></p>
+          <img src={t.img} alt="" width="300" height="375" loading="eager" />
+          <p class="rank">{t.short}</p>
+          <p class="who">{t.name}<span>{t.text}</span></p>
         </li>
       ))}
     </ul>
@@ -41,7 +41,7 @@ import { toppers } from "../data/site";
   .title { font-size: clamp(36px, 4.4vw, 68px); line-height: 1; letter-spacing: -0.035em; font-weight: 800; }
   .ln { display: block; overflow: hidden; padding-bottom: .06em; }
   .ln > span { display: inline-block; }
-  .hi { font: 21px/1.5 var(--deva); color: var(--marigold); margin: 28px 0 12px; }
+  .ta { font: 20px/1.6 var(--tamil); color: var(--marigold); margin: 28px 0 12px; }
   .lede { max-width: 46ch; color: #c9d6cf; font-size: 18px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
   .hero .btn-line { color: var(--white); border-color: var(--white); }
@@ -56,7 +56,7 @@ import { toppers } from "../data/site";
   .who { font-weight: 600; font-size: 15px; padding: 10px 2px 0; line-height: 1.3; }
   .who span { display: block; font-weight: 400; font-size: 13px; color: #a8bdb2; }
 
-  .hi { margin-top: 22px; }
+  .ta { margin-top: 22px; }
   .ctas { margin-top: 28px; }
   @media (max-width: 900px) {
     .hero { min-height: 0; padding: 48px 0 56px; }
@@ -65,7 +65,7 @@ import { toppers } from "../data/site";
     .grid { grid-template-columns: 1fr; }
     .tile:nth-child(3n+2) { transform: none; }
   }
-  @media (max-width: 480px) { .wall { grid-template-columns: repeat(2, 1fr); } .tile:nth-child(n+5) { display: none; } .hi { font-size: 18px; } .lede { font-size: 16px; } }
+  @media (max-width: 480px) { .wall { grid-template-columns: repeat(2, 1fr); } .tile:nth-child(n+5) { display: none; } .ta { font-size: 17px; } .lede { font-size: 16px; } }
 </style>
 
 <script>
@@ -73,7 +73,7 @@ import { toppers } from "../data/site";
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     gsap.timeline({ defaults: { ease: "power4.out" } })
       .from(".hero .ln > span", { yPercent: 105, duration: 1, stagger: 0.1 })
-      .from(".hero .hi, .hero .lede, .hero .ctas", { opacity: 0, y: 16, duration: 0.7, stagger: 0.08 }, "-=0.6")
+      .from(".hero .ta, .hero .lede, .hero .ctas", { opacity: 0, y: 16, duration: 0.7, stagger: 0.08 }, "-=0.6")
       .from(".hero .tile img", { clipPath: "inset(100% 0 0 0)", duration: 1, stagger: 0.09 }, 0.2)
       .from(".hero .rank", { xPercent: -100, opacity: 0, duration: 0.5, stagger: 0.09 }, 0.8);
   }

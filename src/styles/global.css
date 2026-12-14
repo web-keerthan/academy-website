@@ -10,7 +10,7 @@
   --pad: clamp(16px, 5vw, 80px);
   --max: 1280px;
   --sans: "Schibsted Grotesk", system-ui, sans-serif;
-  --deva: "Tiro Devanagari Hindi", serif;
+  --tamil: "Tiro Tamil", serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }

@@ -1,12 +1,12 @@
 ---
-import { testimonial as t } from "../data/site";
+import { testimonial as t, site } from "../data/site";
 ---
 <section class="tst">
-  <img src={t.img} alt={t.name} width="900" height="1000" loading="lazy" />
+  <img src={t.img} alt="" width="900" height="1000" loading="lazy" />
   <figure>
     <blockquote>“{t.quote}”</blockquote>
     <figcaption><b>{t.name}</b>{t.detail}</figcaption>
-    <a class="link" href="#">Read more stories from our selected students</a>
+    <a class="link" href={site.mapUrl}>Read all {site.reviews} reviews on Google</a>
   </figure>
 </section>
 

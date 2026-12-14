@@ -1,29 +1,28 @@
 ---
-import { site, courses, faculty } from "../data/site";
+import { site, courses } from "../data/site";
 const nav = [
   { label: "Courses", href: "#courses", count: courses.length },
-  { label: "Results", href: "#", count: 128 },
-  { label: "Faculty", href: "#", count: faculty.length },
   { label: "Timetable", href: "#week" },
   { label: "Current affairs", href: "#ca" },
+  { label: "Visit us", href: "#visit" },
 ];
 ---
 <p class="notice">
-  <span class="wrap">Scholarship test on Sunday, 7 December. Up to 100% fee waiver. <a href="#enquire">Register free</a></span>
+  <span class="wrap">Ask about the next TNPSC and UPSC batches. <a href={`tel:${site.tel}`}>Call {site.phone}</a></span>
 </p>
 <header class="hdr">
   <div class="wrap bar">
     <a href="/" class="logo" aria-label={site.name}>
-      <span class="seal">प्र</span>
-      <span class="word">Pragya<small>IAS Academy, Bengaluru</small></span>
+      <span class="seal">தீ</span>
+      <span class="word">{site.short}<small>{site.area}</small></span>
     </a>
     <nav class="nav">
       {nav.map((n) => <a href={n.href}>{n.label}{n.count && <sup>{n.count}</sup>}</a>)}
     </nav>
     <div class="lang" role="group" aria-label="Language">
-      <button aria-pressed="true">EN</button><button aria-pressed="false" lang="hi">हि</button>
+      <button aria-pressed="true">EN</button><button aria-pressed="false" lang="ta">த</button>
     </div>
-    <a class="cta" href="#enquire">Book a free demo</a>
+    <a class="cta" href="#enquire">Request a call back</a>
     <details class="menu">
       <summary aria-label="Open menu"><i></i><i></i></summary>
       <nav>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href={`tel:${site.tel}`}>Call {site.phone}</a></nav>
@@ -38,7 +37,7 @@ const nav = [
   .hdr { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 2px solid var(--ink); }
   .bar { display: flex; align-items: stretch; height: 64px; }
   .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; padding-right: 28px; border-right: 1px solid var(--line); }
-  .seal { width: 40px; height: 40px; display: grid; place-items: center; background: var(--green); color: var(--marigold); font: 22px var(--deva); }
+  .seal { width: 40px; height: 40px; display: grid; place-items: center; background: var(--green); color: var(--marigold); font: 20px var(--tamil); }
   .word { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; line-height: 1; }
   .word small { display: block; font-weight: 500; font-size: 12px; letter-spacing: 0; color: var(--muted); margin-top: 3px; }
   .nav { display: flex; margin-left: 8px; }
@@ -49,7 +48,7 @@ const nav = [
   .lang { margin-left: auto; display: flex; align-items: center; gap: 2px; padding-right: 20px; }
   .lang button { font: 600 14px var(--sans); background: none; border: 0; padding: 6px 8px; color: var(--muted); cursor: pointer; }
   .lang [aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
-  .lang [lang="hi"] { font-family: var(--deva); font-size: 16px; }
+  .lang [lang="ta"] { font-family: var(--tamil); font-size: 16px; }
   .cta { display: flex; align-items: center; padding: 0 26px; background: var(--green); color: var(--white); font-weight: 600; text-decoration: none; margin-right: calc(var(--pad) * -1); transition: background .2s, color .2s; }
   .cta:hover { background: var(--marigold); color: var(--ink); }
   .menu { display: none; }

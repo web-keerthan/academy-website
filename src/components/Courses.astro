@@ -1,11 +1,11 @@
 ---
-import { courses } from "../data/site";
+import { courses, site } from "../data/site";
 ---
 <section class="section crs" id="courses">
   <div class="wrap head">
     <div>
-      <h2 class="h2">Courses and fees for the 2027 exam</h2>
-      <p class="intro">Every course includes printed material, the test series and a personal mentor. Pay in up to three instalments.</p>
+      <h2 class="h2">Courses for every government exam</h2>
+      <p class="intro">Every course includes updated study material, regular mock tests and doubt-clearing sessions. Call us for fees and the next batch date.</p>
     </div>
     <div class="arrows">
       <button data-dir="-1" aria-label="Previous courses">‹</button>
@@ -16,7 +16,7 @@ import { courses } from "../data/site";
   <ul class="track" tabindex="0" aria-label="Courses">
     {courses.map((c) => (
       <li class="card">
-        <div class="band"><span>Admission card, 2027 session</span><b>{c.code}</b></div>
+        <div class="band"><span>Admission card</span><b>{c.code}</b></div>
         <div class="body">
           <dl>
             <div class="full"><dt>Course</dt><dd class="name">{c.name}</dd></div>
@@ -30,12 +30,12 @@ import { courses } from "../data/site";
         </div>
         <div class="stub">
           <p><small>Fee</small>{c.fee}</p>
-          <a href="#enquire">Apply</a>
+          <a href="#enquire">Enquire</a>
         </div>
       </li>
     ))}
   </ul>
-  <p class="wrap foot"><a class="link" href="#">Download the 2027 brochure (PDF, 4 MB)</a></p>
+  <p class="wrap foot"><a class="link" href={`tel:${site.tel}`}>Call {site.phone} for fees and batch dates</a></p>
 </section>
 
 <style>

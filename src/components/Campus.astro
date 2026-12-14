@@ -1,11 +1,11 @@
 ---
 import { campus, site } from "../data/site";
 ---
-<section class="section camp">
+<section class="section camp" id="visit">
   <div class="wrap">
     <div class="head">
       <h2 class="h2">Visit the centre before you decide</h2>
-      <p class="intro">{site.address}. Open 8 am to 9 pm, all days. The library and study hall are free for enrolled students.</p>
+      <p class="intro">{site.address}. {site.hours}. <a class="link" href={site.mapUrl}>Get directions</a></p>
     </div>
     <div class="mosaic">
       {campus.map((c, i) => (

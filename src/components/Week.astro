@@ -1,13 +1,13 @@
 ---
 import { days, slots, blocks } from "../data/site";
-const legend = [["class", "Classroom"], ["lib", "Library"], ["write", "Answer writing"], ["test", "Test"], ["mentor", "Mentor"]];
+const legend = [["class", "Classroom"], ["lib", "Self-study"], ["write", "Doubt clearing"], ["test", "Mock test"], ["mentor", "Guidance"]];
 ---
 <section class="section wk" id="week">
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 class="h2">The timetable that gets you through Mains</h2>
-        <p class="intro">Most candidates fail Mains on writing, not knowledge. So writing is in the timetable every weekday. Tap a block to see what happens in it.</p>
+        <h2 class="h2">What a week at the academy looks like</h2>
+        <p class="intro">A sample week for a full-time batch. Your timetable depends on your course, so ask us for it. Tap a block to see what happens in it.</p>
       </div>
       <ul class="legend">{legend.map(([k, l]) => <li><i class={k}></i>{l}</li>)}</ul>
     </div>
@@ -23,7 +23,7 @@ const legend = [["class", "Classroom"], ["lib", "Library"], ["write", "Answer wr
         </button>
       ))}
     </div>
-    <p class="detail" aria-live="polite"><b>Classroom lecture.</b> GS subject of the week, taught by the subject faculty.</p>
+    <p class="detail" aria-live="polite"><b>Classroom lecture.</b> The syllabus topic of the week, taught by the subject faculty.</p>
   </div>
 </section>
 
