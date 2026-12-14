@@ -55,6 +55,11 @@ const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "nu
   .m { font-size: 14px; color: var(--muted); margin-top: 4px; }
   .links { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .quiz { position: static; } }
+  @media (max-width: 480px) {
+    .briefs a:not(.link) { grid-template-columns: 88px 1fr; column-gap: 14px; }
+    .briefs img { width: 88px; height: 66px; }
+    .t { font-size: 17px; }
+  }
 </style>
 
 <script>

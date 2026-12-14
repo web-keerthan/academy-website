@@ -33,6 +33,7 @@ const nav = [
 
 <style>
   .notice { background: var(--ink); color: #cfd8d3; font-size: 14px; padding: 8px 0; }
+  .notice .wrap { display: block; }
   .notice a { color: var(--marigold); font-weight: 600; margin-left: 6px; }
   .hdr { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 2px solid var(--ink); }
   .bar { display: flex; align-items: stretch; height: 64px; }
@@ -65,4 +66,10 @@ const nav = [
     .logo { border: 0; }
   }
   @media (min-width: 1440px) { .cta { margin-right: 0; } }
+  @media (max-width: 640px) { .notice { font-size: 13px; } .word { font-size: 20px; } }
 </style>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".hdr .menu");
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
+</script>

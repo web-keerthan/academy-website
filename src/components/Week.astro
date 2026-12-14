@@ -12,6 +12,7 @@ const legend = [["class", "Classroom"], ["lib", "Library"], ["write", "Answer wr
       <ul class="legend">{legend.map(([k, l]) => <li><i class={k}></i>{l}</li>)}</ul>
     </div>
 
+    <p class="swipe" aria-hidden="true">Swipe sideways to see the whole week →</p>
     <div class="tt" style={`--rows:${slots.length}`}>
       <div class="corner"></div>
       {days.map((d, i) => <div class="day" style={`grid-column:${i + 2}`}>{d}</div>)}
@@ -42,10 +43,13 @@ const legend = [["class", "Classroom"], ["lib", "Library"], ["write", "Answer wr
   .write { background: var(--marigold); color: var(--ink); }
   .test { background: var(--ink); color: var(--marigold); }
   .mentor { background: #e9d7a6; color: var(--ink); }
+  .swipe { display: none; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
   .detail { margin-top: 24px; font-size: 18px; min-height: 2em; }
   @media (max-width: 760px) {
-    .tt { overflow-x: auto; grid-template-columns: 48px repeat(7, 96px); }
+    .tt { overflow-x: auto; grid-template-columns: 48px repeat(7, 96px); -webkit-overflow-scrolling: touch; }
     .blk { font-size: 12px; }
+    .swipe { display: block; }
+    .detail { font-size: 16px; }
   }
 </style>
 

@@ -46,7 +46,7 @@ import { courses } from "../data/site";
   .track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) 24px; }
   .track::-webkit-scrollbar { display: none; }
   .card { flex: 0 0 min(400px, 86vw); scroll-snap-align: start; background: var(--white); border: 2px solid var(--ink); display: flex; flex-direction: column; transition: transform .3s; }
-  .card:hover { transform: translateY(-6px) rotate(-.6deg); }
+  @media (hover: hover) { .card:hover { transform: translateY(-6px) rotate(-.6deg); } }
   .band { display: flex; justify-content: space-between; align-items: center; background: var(--green); color: #cfe0d6; padding: 10px 16px; font-size: 13px; }
   .band b { color: var(--marigold); font-size: 14px; letter-spacing: .06em; }
   .body { display: grid; grid-template-columns: 1fr 96px; gap: 16px; padding: 18px 16px; flex: 1; }
@@ -66,6 +66,12 @@ import { courses } from "../data/site";
   .stub a:hover { background: var(--ink); color: var(--white); }
   .foot { margin-top: 8px; }
   @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+  @media (hover: none) { .arrows { display: none; } }
+  @media (max-width: 400px) {
+    .body { grid-template-columns: 1fr 72px; gap: 12px; }
+    .body img { width: 72px; height: 90px; }
+    dd.name { font-size: 20px; }
+  }
 </style>
 
 <script>

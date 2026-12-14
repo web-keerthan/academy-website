@@ -13,7 +13,7 @@
   --deva: "Tiro Devanagari Hindi", serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 17px; line-height: 1.6; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; object-fit: cover; }
 a { color: inherit; }
@@ -32,5 +32,10 @@ ul { list-style: none; }
 .btn-line { background: transparent; color: var(--green); }
 .btn-line:hover { background: var(--green); color: var(--white); }
 .link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+@media (max-width: 640px) {
+  .head { margin-bottom: 32px; gap: 20px; }
+  .btn { width: 100%; text-align: center; }
+}
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

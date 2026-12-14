@@ -59,13 +59,13 @@ import { toppers } from "../data/site";
   .hi { margin-top: 22px; }
   .ctas { margin-top: 28px; }
   @media (max-width: 900px) {
-    .hero { min-height: 0; }
-    .hero .wall { height: auto; aspect-ratio: auto; }
+    .hero { min-height: 0; padding: 48px 0 56px; }
+    .hero .wall { width: 100%; height: auto; aspect-ratio: auto; }
     .hero .tile img { aspect-ratio: 4 / 5; }
     .grid { grid-template-columns: 1fr; }
     .tile:nth-child(3n+2) { transform: none; }
   }
-  @media (max-width: 480px) { .wall { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .wall { grid-template-columns: repeat(2, 1fr); } .tile:nth-child(n+5) { display: none; } .hi { font-size: 18px; } .lede { font-size: 16px; } }
 </style>
 
 <script>
